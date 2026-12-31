@@ -20,3 +20,6 @@ docs/
 *.miora
 Thumbs.db
 .DS_Store
+
+# 项目内部全记录（随文件夹移动，不上传到公开仓库）
+项目全记录.md
