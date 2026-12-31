@@ -457,7 +457,7 @@ class UnfreezePolicyDialog(tk.Toplevel):
                  font=("微软雅黑", 12, "bold")).pack(anchor="w")
         tk.Label(frm,
                  text="开启后，解冻文件夹前必须先验证口令，防止误操作或内部人员私自解冻。\n"
-                      "口令只保存加盐摘要（不可反推），忘记口令需由管理员手工重置 config.json 中的 unfreeze_policy。",
+                      "口令只保存加盐摘要（不可反推），请妥善保管并只告知需要知道的人。",
                  bg=BG, fg=MUTED, font=("微软雅黑", 9), justify="left",
                  wraplength=660).pack(anchor="w", pady=(4, 10))
 
