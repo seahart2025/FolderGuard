@@ -213,4 +213,8 @@ D:\Tools\凌动文件夹守护神_命令行.exe freeze --immediate
 
 ## 下载
 
-打包好的可执行文件请到仓库的 **Releases** 页面下载：<https://github.com/seahart2025/FolderGuard/releases>（含图形界面版 `凌动文件夹守护神.exe`、命令行版 `凌动文件夹守护神_命令行.exe`、`使用说明.txt`、`config.json`）。
+打包好的可执行文件请到仓库的 **Releases** 页面下载：<https://github.com/seahart2025/FolderGuard/releases/latest>
+
+- 推荐下载 **`FolderGuard-v2027.0-Windows-x64.zip`**，解压即得同一目录下的 4 个文件（`凌动文件夹守护神.exe`、`凌动文件夹守护神_命令行.exe`、`使用说明.txt`、`config.json`）；
+- 也可单独下载：`LingGuard-Folder-Sentinel-2027.exe`（= 凌动文件夹守护神.exe）、`LingGuard-CLI-2027.exe`（= 凌动文件夹守护神_命令行.exe）、`UserManual-zh-CN.txt`（= 使用说明.txt）、`config.json`。
+  GitHub Release 附件名只支持英文，单独下载的 EXE 请按括号内名称改回中文名。
