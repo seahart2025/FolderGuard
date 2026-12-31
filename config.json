@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "凌动文件夹守护神",
+    "name_en": "LingGuard Folder Sentinel",
+    "version": "2027年新春版",
+    "support_phone": "18906920174",
+    "official_site": "ai.excelyun.cn"
+  },
+  "guard": {
+    "check_interval_seconds": 20,
+    "full_verify_interval_seconds": 180,
+    "freeze_after_minutes": 10,
+    "recursive": true,
+    "log_level": "INFO",
+    "log_file": "logs/guard.log",
+    "desktop_alert": true,
+    "use_readonly_attr": false,
+    "auto_repair_acl": true,
+    "auto_quarantine_new_files": false,
+    "mirror_path": ""
+  },
+  "unfreeze_policy": {
+    "mode": "off",
+    "admin_salt": "",
+    "admin_hash": "",
+    "reviewer_salt": "",
+    "reviewer_hash": ""
+  },
+  "rules": [
+    {
+      "id": "rule_excelyun_backup",
+      "name": "易表云备份目录保护",
+      "path": "D:\\厦门\\DatBackup\\excelyun",
+      "enabled": false,
+      "backup_account": "EXCELYUN\\seahart",
+      "windows": [
+        {
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "start": "02:00",
+          "end": "03:30"
+        },
+        {
+          "days": [
+            "Sat",
+            "Sun"
+          ],
+          "start": "12:00",
+          "end": "13:00"
+        }
+      ],
+      "freeze_after_minutes": 10,
+      "recursive": true,
+      "allow_delete_in_window": true,
+      "lock_outside_window": true
+    }
+  ],
+  "frozen_folders": [
+    {
+      "id": "frozen_archive_demo",
+      "name": "归档资料冻结（示例）",
+      "path": "D:\\Archive",
+      "recursive": true,
+      "frozen": false,
+      "frozen_at": ""
+    }
+  ]
+}

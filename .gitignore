@@ -1,0 +1,21 @@
+# Python 编译缓存
+__pycache__/
+*.py[cod]
+
+# PyInstaller 打包中间产物与成品
+build/
+dist/
+*.spec
+*.exe
+
+# 运行期数据（ACL 权限快照、受保护副本、日志、导出的报告）——请勿提交
+state/
+logs/
+docs/
+
+# 编辑器 / 系统文件
+.idea/
+.vscode/
+*.miora
+Thumbs.db
+.DS_Store
