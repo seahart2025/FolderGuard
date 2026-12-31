@@ -90,9 +90,17 @@ def _build_one(name: str, windowed: bool, test_only: bool, work: str, dist: str)
     return exe
 
 
-def build(test_only: bool = False) -> list[str]:
+def build(test_only: bool = False, out_dir: str = "") -> list[str]:
+    """打包。out_dir 为空时输出到 dist/（测试版为 build/test/）。
+
+    说明：dist/ 里的旧 EXE 若正被运行中的进程占用，Windows 无法覆盖，
+    此时可用 --out 指定另一个输出目录（如 release/）。
+    """
     make_icons()
-    dist = os.path.join(HERE, "build", "test") if test_only else os.path.join(HERE, "dist")
+    if out_dir:
+        dist = os.path.abspath(out_dir)
+    else:
+        dist = os.path.join(HERE, "build", "test") if test_only else os.path.join(HERE, "dist")
     work_root = os.path.join(HERE, "build", "work_test" if test_only else "work")
     os.makedirs(dist, exist_ok=True)
     suffix = "_测试" if test_only else ""
@@ -122,6 +130,7 @@ def build(test_only: bool = False) -> list[str]:
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--test", action="store_true", help="生成无 UAC 清单的测试版")
+    p.add_argument("--out", default="", help="输出目录（默认 dist/；dist 中 EXE 被占用时可指定其他目录）")
     a = p.parse_args()
-    for exe in build(a.test):
+    for exe in build(a.test, a.out):
         print("BUILD OK:", exe, f"({os.path.getsize(exe) / 1024 / 1024:.2f} MB)")
